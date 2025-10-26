@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insights</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Expense Insights 📊</h1>
+    <canvas id="chart" width="400" height="200"></canvas>
+
+    <script>
+        const labels = {{ data|map(attribute=0)|list|tojson }};
+        const values = {{ data|map(attribute=1)|list|tojson }};
+        new Chart(document.getElementById('chart'), {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: ['#ff6384', '#36a2eb', '#ffce56', '#66bb6a', '#ab47bc']
+                }]
+            }
+        });
+    </script>
+
+    <a href="/">⬅ Back</a>
+</body>
+</html>

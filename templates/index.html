@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Expense Tracker 💰</h1>
+
+    <a href="/logout" class="btn" style="background:red;">Logout</a>
+    <a href="/add" class="btn">+ Add Expense</a>
+    <a href="/insights" class="btn">View Insights 📊</a>
+
+    <table>
+        <tr><th>ID</th><th>Category</th><th>Amount</th><th>Date</th></tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e[0] }}</td>
+            <td>{{ e[1] }}</td>
+            <td>₹{{ e[2] }}</td>
+            <td>{{ e[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
